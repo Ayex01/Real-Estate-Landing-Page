@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeNest Realty | Ultra-Luxury Real Estate</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@1,400;1,600&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        display: ['Syncopate', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            DEFAULT: '#C5A880', /* Premium Champagne Gold */
+                            dark: '#9A7B56'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Reveal on scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Custom dynamic line animation */
+        .animated-line {
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active .animated-line {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-[#0A0A0A] text-zinc-100 overflow-x-hidden antialiased selection:bg-gold selection:text-black">
+
+    <nav x-data="{ top: true, mobileOpen: false }" 
+         @scroll.window="top = window.pageYOffset > 50 ? false : true"
+         :class="top ? 'bg-transparent h-24' : 'bg-[#0A0A0A]/90 border-b border-zinc-900 h-20 backdrop-blur-xl'"
+         class="fixed w-full z-50 transition-all duration-500 flex items-center">
+        <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+            <a href="#" class="font-display text-sm tracking-[0.4em] font-bold text-white transition-transform hover:scale-105">
+                PRIME<span class="text-gold">NEST</span>
+            </a>
+            
+            <div class="hidden lg:flex items-center gap-10 text-[11px] font-display uppercase tracking-[0.25em] text-zinc-400">
+                <a href="#home" class="hover:text-white transition-colors relative group py-2">Home<span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all group-hover:w-full"></span></a>
+                <a href="#properties" class="hover:text-white transition-colors relative group py-2">Properties<span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all group-hover:w-full"></span></a>
+                <a href="#why-us" class="hover:text-white transition-colors relative group py-2">Expertise<span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all group-hover:w-full"></span></a>
+                <a href="#about" class="hover:text-white transition-colors relative group py-2">The Agent<span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all group-hover:w-full"></span></a>
+                <a href="#contact" class="hover:text-white transition-colors relative group py-2">Contact</a>
+            </div>
+
+            <div class="hidden lg:block">
+                <a href="#contact" class="relative inline-flex items-center justify-center px-6 py-3 overflow-hidden font-display text-[10px] tracking-widest uppercase text-gold border border-gold/40 transition duration-300 ease-out group">
+                    <span class="absolute inset-0 flex items-center justify-center w-full h-full text-black duration-300 -translate-x-full bg-gold group-hover:translate-x-0 ease">
+                        <i class="fa-solid fa-calendar-days text-xs mr-2"></i> Book Now
+                    </span>
+                    <span class="absolute flex items-center justify-center w-full h-full text-gold transition-all duration-300 transform group-hover:translate-x-full ease">Book Consultation</span>
+                    <span class="relative invisible">Book Consultation</span>
+                </a>
+            </div>
+
+            <button @click="mobileOpen = !mobileOpen" class="lg:hidden text-white focus:outline-none z-50">
+                <i class="fa-solid text-xl" :class="mobileOpen ? 'fa-xmark' : 'fa-bars'"></i>
+            </button>
+        </div>
+
+        <div x-show="mobileOpen" 
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 -translate-y-4"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             class="absolute top-full left-0 w-full bg-[#0A0A0A] border-b border-zinc-900 py-8 px-6 flex flex-col gap-6 text-center font-display text-xs tracking-widest uppercase lg:hidden shadow-2xl">
+            <a href="#home" @click="mobileOpen = false" class="hover:text-gold py-2">Home</a>
+            <a href="#properties" @click="mobileOpen = false" class="hover:text-gold py-2">Properties</a>
+            <a href="#why-us" @click="mobileOpen = false" class="hover:text-gold py-2">Expertise</a>
+            <a href="#about" @click="mobileOpen = false" class="hover:text-gold py-2">The Agent</a>
+            <a href="#contact" @click="mobileOpen = false" class="hover:text-gold py-2">Contact</a>
+            <a href="#contact" @click="mobileOpen = false" class="bg-gold text-black py-4 font-bold tracking-[0.2em]">Book Consultation</a>
+        </div>
+    </nav>
+
+    <section id="home" class="relative h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0 scale-110 transform motion-safe:animate-[spin_120s_linear_infinite]">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80" alt="Mansion Background" class="w-full h-full object-cover opacity-45 grayscale contrast-125">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-[#0A0A0A]/70 z-10"></div>
+
+        <div class="relative z-20 max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-12 gap-8 items-center mt-12">
+            <div class="lg:col-span-8 space-y-6">
+                <p class="font-display text-xs tracking-[0.5em] text-gold uppercase animate-pulse">Architectural Mastery</p>
+                <h1 class="text-4xl md:text-7xl font-light tracking-tight text-white leading-[1.1]">
+                    Find Your <br><span class="font-serif italic text-gold font-normal">Dream Legacy</span> Today
+                </h1>
+                <div class="h-[1px] w-24 bg-gold/50 my-6"></div>
+                <p class="text-base md:text-lg text-zinc-400 font-light max-w-xl tracking-wide leading-relaxed">
+                    Exclusive properties in the most desirable locations. Engineered for elite living.
+                </p>
+                <div class="pt-4 flex flex-wrap gap-4">
+                    <a href="#properties" class="bg-white text-black px-8 py-4 font-display text-[11px] tracking-widest uppercase font-bold hover:bg-gold hover:text-black transition-all duration-300 transform hover:-translate-y-1">
+                        View Properties
+                    </a>
+                    <a href="#contact" class="border border-zinc-700 bg-black/40 backdrop-blur-md text-white px-8 py-4 font-display text-[11px] tracking-widest uppercase hover:border-white transition-all duration-300 transform hover:-translate-y-1">
+                        Schedule a Call
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-black border-y border-zinc-900 py-16 relative z-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-12 text-center lg:text-left">
+            <div class="space-y-1">
+                <p class="font-display text-3xl font-light text-white tracking-wider">500<span class="text-gold">+</span></p>
+                <p class="text-[10px] font-display uppercase tracking-widest text-zinc-500">Properties Sold</p>
+            </div>
+            <div class="space-y-1">
+                <p class="font-display text-3xl font-light text-white tracking-wider">$100M<span class="text-gold">+</span></p>
+                <p class="text-[10px] font-display uppercase tracking-widest text-zinc-500">Sales Volume</p>
+            </div>
+            <div class="space-y-1">
+                <p class="font-display text-3xl font-light text-white tracking-wider">15<span class="text-gold">+</span></p>
+                <p class="text-[10px] font-display uppercase tracking-widest text-zinc-500">Years Experience</p>
+            </div>
+            <div class="space-y-1">
+                <p class="font-display text-3xl font-light text-white tracking-wider">98<span class="text-gold">%</span></p>
+                <p class="text-[10px] font-display uppercase tracking-widest text-zinc-500">Client Satisfaction</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="properties" x-data="{ market: 'all' }" class="py-32 max-w-7xl mx-auto px-6">
+        <div class="reveal flex flex-col lg:flex-row justify-between items-start lg:items-end mb-20 gap-8">
+            <div>
+                <p class="text-gold text-xs font-display tracking-[0.4em] uppercase mb-3">Vetted Listings</p>
+                <h2 class="text-3xl md:text-5xl font-light tracking-tight text-white">Featured Listings</h2>
+            </div>
+            
+            <div class="flex flex-wrap gap-4 font-display text-[10px] tracking-widest uppercase border-b border-zinc-900 pb-2 w-full lg:w-auto">
+                <button @click="market = 'all'" :class="market === 'all' ? 'text-gold border-b border-gold' : 'text-zinc-500 hover:text-zinc-300'" class="pb-2 px-1 transition-all focus:outline-none">All Markets</button>
+                <button @click="market = 'cali'" :class="market === 'cali' ? 'text-gold border-b border-gold' : 'text-zinc-500 hover:text-zinc-300'" class="pb-2 px-1 transition-all focus:outline-none">California</button>
+                <button @click="market = 'bc'" :class="market === 'bc' ? 'text-gold border-b border-gold' : 'text-zinc-500 hover:text-zinc-300'" class="pb-2 px-1 transition-all focus:outline-none">Canada</button>
+                <button @click="market = 'florida'" :class="market === 'florida' ? 'text-gold border-b border-gold' : 'text-zinc-500 hover:text-zinc-300'" class="pb-2 px-1 transition-all focus:outline-none">Florida</button>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+            
+            <div x-show="market === 'all' || market === 'cali'" 
+                 x-transition:enter="transition ease-out duration-500"
+                 class="reveal bg-zinc-900/20 border border-zinc-900 overflow-hidden group hover:border-gold/40 transition-all duration-500 flex flex-col justify-between">
+                <div class="relative overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="The Obsidian" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out filter brightness-90 group-hover:brightness-100">
+                    <div class="absolute bottom-4 left-4 bg-[#0A0A0A]/80 backdrop-blur-md border border-zinc-800 text-gold font-display text-[9px] tracking-widest uppercase px-3 py-1.5">
+                        Beverly Hills, CA
+                    </div>
+                </div>
+                <div class="p-8 space-y-4">
+                    <h3 class="font-serif text-2xl text-white italic font-light group-hover:text-gold transition-colors">The Obsidian Estate</h3>
+                    <p class="font-display text-xl text-zinc-300 font-light tracking-wide">$4,850,000</p>
+                    <div class="grid grid-cols-3 gap-2 pt-6 border-t border-zinc-900 text-[10px] font-display text-zinc-500 text-center uppercase tracking-widest">
+                        <div><span class="block text-white text-xs mb-1">05</span>Beds</div>
+                        <div><span class="block text-white text-xs mb-1">06</span>Baths</div>
+                        <div><span class="block text-white text-xs mb-1">6,200</span>Sq Ft</div>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="market === 'all' || market === 'bc'" 
+                 x-transition:enter="transition ease-out duration-500"
+                 class="reveal bg-zinc-900/20 border border-zinc-900 overflow-hidden group hover:border-gold/40 transition-all duration-500 flex flex-col justify-between">
+                <div class="relative overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="The Luminary" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out filter brightness-90 group-hover:brightness-100">
+                    <div class="absolute bottom-4 left-4 bg-[#0A0A0A]/80 backdrop-blur-md border border-zinc-800 text-gold font-display text-[9px] tracking-widest uppercase px-3 py-1.5">
+                        Vancouver, BC
+                    </div>
+                </div>
+                <div class="p-8 space-y-4">
+                    <h3 class="font-serif text-2xl text-white italic font-light group-hover:text-gold transition-colors">The Luminary Pavilion</h3>
+                    <p class="font-display text-xl text-zinc-300 font-light tracking-wide">$3,200,000</p>
+                    <div class="grid grid-cols-3 gap-2 pt-6 border-t border-zinc-900 text-[10px] font-display text-zinc-500 text-center uppercase tracking-widest">
+                        <div><span class="block text-white text-xs mb-1">04</span>Beds</div>
+                        <div><span class="block text-white text-xs mb-1">4.5</span>Baths</div>
+                        <div><span class="block text-white text-xs mb-1">4,500</span>Sq Ft</div>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="market === 'all' || market === 'florida'" 
+                 x-transition:enter="transition ease-out duration-500"
+                 class="reveal bg-zinc-900/20 border border-zinc-900 overflow-hidden group hover:border-gold/40 transition-all duration-500 flex flex-col justify-between">
+                <div class="relative overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="La Sombra" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out filter brightness-90 group-hover:brightness-100">
+                    <div class="absolute bottom-4 left-4 bg-[#0A0A0A]/80 backdrop-blur-md border border-zinc-800 text-gold font-display text-[9px] tracking-widest uppercase px-3 py-1.5">
+                        Miami, FL
+                    </div>
+                </div>
+                <div class="p-8 space-y-4">
+                    <h3 class="font-serif text-2xl text-white italic font-light group-hover:text-gold transition-colors">La Sombra Waterfront</h3>
+                    <p class="font-display text-xl text-zinc-300 font-light tracking-wide">$6,100,000</p>
+                    <div class="grid grid-cols-3 gap-2 pt-6 border-t border-zinc-900 text-[10px] font-display text-zinc-500 text-center uppercase tracking-widest">
+                        <div><span class="block text-white text-xs mb-1">06</span>Beds</div>
+                        <div><span class="block text-white text-xs mb-1">07</span>Baths</div>
+                        <div><span class="block text-white text-xs mb-1">7,800</span>Sq Ft</div>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="market === 'all' || market === 'cali'" 
+                 x-transition:enter="transition ease-out duration-500"
+                 class="reveal bg-zinc-900/20 border border-zinc-900 overflow-hidden group hover:border-gold/40 transition-all duration-500 flex flex-col justify-between">
+                <div class="relative overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" alt="The Monolith" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out filter brightness-90 group-hover:brightness-100">
+                    <div class="absolute bottom-4 left-4 bg-[#0A0A0A]/80 backdrop-blur-md border border-zinc-800 text-gold font-display text-[9px] tracking-widest uppercase px-3 py-1.5">
+                        Bel Air, CA
+                    </div>
+                </div>
+                <div class="p-8 space-y-4">
+                    <h3 class="font-serif text-2xl text-white italic font-light group-hover:text-gold transition-colors">The Monolith Structure</h3>
+                    <p class="font-display text-xl text-zinc-300 font-light tracking-wide">$9,400,000</p>
+                    <div class="grid grid-cols-3 gap-2 pt-6 border-t border-zinc-900 text-[10px] font-display text-zinc-500 text-center uppercase tracking-widest">
+                        <div><span class="block text-white text-xs mb-1">06</span>Beds</div>
+                        <div><span class="block text-white text-xs mb-1">08</span>Baths</div>
+                        <div><span class="block text-white text-xs mb-1">10,500</span>Sq Ft</div>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="market === 'all' || market === 'bc'" 
+                 x-transition:enter="transition ease-out duration-500"
+                 class="reveal bg-zinc-900/20 border border-zinc-900 overflow-hidden group hover:border-gold/40 transition-all duration-500 flex flex-col justify-between">
+                <div class="relative overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Apex Glass" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out filter brightness-90 group-hover:brightness-100">
+                    <div class="absolute bottom-4 left-4 bg-[#0A0A0A]/80 backdrop-blur-md border border-zinc-800 text-gold font-display text-[9px] tracking-widest uppercase px-3 py-1.5">
+                        Toronto, ON
+                    </div>
+                </div>
+                <div class="p-8 space-y-4">
+                    <h3 class="font-serif text-2xl text-white italic font-light group-hover:text-gold transition-colors">Apex Glass Penthouse</h3>
+                    <p class="font-display text-xl text-zinc-300 font-light tracking-wide">$5,250,000</p>
+                    <div class="grid grid-cols-3 gap-2 pt-6 border-t border-zinc-900 text-[10px] font-display text-zinc-500 text-center uppercase tracking-widest">
+                        <div><span class="block text-white text-xs mb-1">03</span>Beds</div>
+                        <div><span class="block text-white text-xs mb-1">3.5</span>Baths</div>
+                        <div><span class="block text-white text-xs mb-1">3,800</span>Sq Ft</div>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="market === 'all' || market === 'florida'" 
+                 x-transition:enter="transition ease-out duration-500"
+                 class="reveal bg-zinc-900/20 border border-zinc-900 overflow-hidden group hover:border-gold/40 transition-all duration-500 flex flex-col justify-between">
+                <div class="relative overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=800&q=80" alt="Sol Sanctuary" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out filter brightness-90 group-hover:brightness-100">
+                    <div class="absolute bottom-4 left-4 bg-[#0A0A0A]/80 backdrop-blur-md border border-zinc-800 text-gold font-display text-[9px] tracking-widest uppercase px-3 py-1.5">
+                        Palm Beach, FL
+                    </div>
+                </div>
+                <div class="p-8 space-y-4">
+                    <h3 class="font-serif text-2xl text-white italic font-light group-hover:text-gold transition-colors">Sol Sanctuary Estate</h3>
+                    <p class="font-display text-xl text-zinc-300 font-light tracking-wide">$7,900,000</p>
+                    <div class="grid grid-cols-3 gap-2 pt-6 border-t border-zinc-900 text-[10px] font-display text-zinc-500 text-center uppercase tracking-widest">
+                        <div><span class="block text-white text-xs mb-1">05</span>Beds</div>
+                        <div><span class="block text-white text-xs mb-1">05</span>Baths</div>
+                        <div><span class="block text-white text-xs mb-1">8,100</span>Sq Ft</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="why-us" class="py-32 bg-black border-y border-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal mb-20">
+                <p class="text-gold text-xs font-display tracking-[0.4em] uppercase mb-3">Institutional Standards</p>
+                <h2 class="text-3xl md:text-5xl font-light text-white tracking-tight">Why Choose Us</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-0 divide-y md:divide-y-0 md:divide-x divide-zinc-900 border border-zinc-900">
+                <div class="p-10 space-y-4 group hover:bg-zinc-950 transition-colors duration-300">
+                    <div class="w-10 h-10 flex items-center justify-center border border-zinc-800 rounded-full group-hover:border-gold transition-colors">
+                        <i class="fa-solid fa-compass text-gold text-xs"></i>
+                    </div>
+                    <h3 class="font-display text-xs font-bold tracking-widest text-white uppercase pt-2">Market Expertise</h3>
+                    <p class="text-sm text-zinc-400 font-light leading-relaxed">Deep understanding of premium high-net-worth neighborhoods and historical trends.</p>
+                </div>
+                <div class="p-10 space-y-4 group hover:bg-zinc-950 transition-colors duration-300">
+                    <div class="w-10 h-10 flex items-center justify-center border border-zinc-800 rounded-full group-hover:border-gold transition-colors">
+                        <i class="fa-solid fa-user-shield text-gold text-xs"></i>
+                    </div>
+                    <h3 class="font-display text-xs font-bold tracking-widest text-white uppercase pt-2">Personalized Service</h3>
+                    <p class="text-sm text-zinc-400 font-light leading-relaxed">Bespoke luxury experiences carefully tailored around your timeline and absolute privacy.</p>
+                </div>
+                <div class="p-10 space-y-4 group hover:bg-zinc-950 transition-colors duration-300">
+                    <div class="w-10 h-10 flex items-center justify-center border border-zinc-800 rounded-full group-hover:border-gold transition-colors">
+                        <i class="fa-solid fa-signature text-gold text-xs"></i>
+                    </div>
+                    <h3 class="font-display text-xs font-bold tracking-widest text-white uppercase pt-2">Trusted Negotiation</h3>
+                    <p class="text-sm text-zinc-400 font-light leading-relaxed">Rigorous defense of your capital, securing ideal contractual terms with absolute discretion.</p>
+                </div>
+                <div class="p-10 space-y-4 group hover:bg-zinc-950 transition-colors duration-300">
+                    <div class="w-10 h-10 flex items-center justify-center border border-zinc-800 rounded-full group-hover:border-gold transition-colors">
+                        <i class="fa-solid fa-bolt-lightning text-gold text-xs"></i>
+                    </div>
+                    <h3 class="font-display text-xs font-bold tracking-widest text-white uppercase pt-2">Exclusive Listings</h3>
+                    <p class="text-sm text-zinc-400 font-light leading-relaxed">Direct proprietary integrations granting access to off-market legacy architectures.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-12 gap-16 items-center">
+            <div class="lg:col-span-5 relative group reveal">
+                <div class="absolute inset-0 bg-gold/10 mix-blend-multiply transition-colors group-hover:bg-transparent z-20"></div>
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80" alt="Alexander Sterling" class="relative z-10 w-full object-cover filter contrast-115 grayscale h-[600px] border border-zinc-900">
+                <div class="absolute -bottom-6 -right-6 font-serif text-8xl text-zinc-900 select-none z-0 hidden md:block">STERLING</div>
+            </div>
+            <div class="lg:col-span-7 space-y-8 reveal">
+                <div class="space-y-2">
+                    <p class="text-gold text-xs font-display tracking-[0.4em] uppercase">Managing Director</p>
+                    <h2 class="text-4xl md:text-6xl font-light text-white tracking-tight">Alexander Sterling</h2>
+                </div>
+                <p class="text-zinc-400 font-light leading-relaxed text-base">
+                    With transactions totaling over nine figures across North America's primary ultra-luxury residential enclaves, Alexander functions less like an agent and more like a private wealth manager of tangible space. 
+                </p>
+                <blockquote class="border-l border-gold pl-6 font-serif text-xl italic text-zinc-300 font-light">
+                    "Real estate at this caliber isn't acquired to dwell. It is curated to display your legacy."
+                </blockquote>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <div class="border border-zinc-900 bg-black p-4 flex items-center gap-3">
+                        <i class="fa-solid fa-crown text-gold"></i>
+                        <span class="text-[10px] font-display uppercase tracking-widest text-zinc-300">Top 1% Global Brokerage</span>
+                    </div>
+                    <div class="border border-zinc-900 bg-black p-4 flex items-center gap-3">
+                        <i class="fa-solid fa-award text-gold"></i>
+                        <span class="text-[10px] font-display uppercase tracking-widest text-zinc-300">CLHMS™ Certified Specialist</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-32 bg-zinc-950 border-y border-zinc-900 overflow-hidden">
+        <div class="max-w-5xl mx-auto px-6 text-center reveal">
+            <p class="text-gold text-xs font-display tracking-[0.4em] uppercase mb-10">Client Trust</p>
+            
+            <div x-data="{ active: 1 }" class="space-y-12">
+                <div class="min-h-[180px] flex items-center justify-center">
+                    <div x-show="active === 1" x-transition:enter="transition ease-out duration-500 transform opacity-0 scale-95" class="space-y-6">
+                        <div class="flex gap-1 text-gold justify-center"><i class="fa-solid fa-star text-xs"></i><i class="fa-solid fa-star text-xs"></i><i class="fa-solid fa-star text-xs"></i><i class="fa-solid fa-star text-xs"></i><i class="fa-solid fa-star text-xs"></i></div>
+                        <p class="font-serif text-2xl md:text-3xl italic font-light text-zinc-300 leading-relaxed max-w-3xl mx-auto">
+                            "PrimeNest made finding our penthouse effortless. Their discretion, market insights, and absolute professionalism were world-class."
+                        </p>
+                        <div class="flex items-center gap-4 justify-center pt-2">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Sarah & David M." class="w-12 h-12 rounded-full object-cover border border-gold/50">
+                            <div class="text-left">
+                                <h4 class="text-white text-sm font-semibold">Sarah & David M.</h4>
+                                <p class="text-zinc-500 text-xs">CEO, Tech Corp</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div x-show="active === 2" x-transition:enter="transition ease-out duration-500 transform opacity-0 scale-95" class="space-y-6">
+                        <div class="flex gap-1 text-gold justify-center"><i class="fa-solid fa-star text-xs"></i><i class="fa-solid fa-star text-xs"></i><i class="fa-solid fa-star text-xs"></i><i class="fa-solid fa-star text-xs"></i><i class="fa-solid fa-star text-xs"></i></div>
+                        <p class="font-serif text-2xl md:text-3xl italic font-light text-zinc-300 leading-relaxed max-w-3xl mx-auto">
+                            "An incredible team with access to off-market listings you won't find anywhere else. Their negotiation strategies saved us millions."
+                        </p>
+                        <div class="flex items-center gap-4 justify-center pt-2">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Robert Chen" class="w-12 h-12 rounded-full object-cover border border-gold/50">
+                            <div class="text-left">
+                                <h4 class="text-white text-sm font-semibold">Robert Chen</h4>
+                                <p class="text-zinc-500 text-xs">Real Estate Investor</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div x-show="active === 3" x-transition:enter="transition ease-out duration-500 transform opacity-0 scale-95" class="space-y-6">
+                        <div class="flex gap-1 text-gold justify-center"><i class="fa-solid fa-star text-xs"></i><i class="fa-solid fa-star text-xs"></i><i class="fa-solid fa-star text-xs"></i><i class="fa-solid fa-star text-xs"></i><i class="fa-solid fa-star text-xs"></i></div>
+                        <p class="font-serif text-2xl md:text-3xl italic font-light text-zinc-300 leading-relaxed max-w-3xl mx-auto">
+                            "Absolute separation of identity and transactional tracing. The perfect framework for any executive looking to deploy portfolio equity quietly."
+                        </p>
+                        <div class="flex items-center gap-4 justify-center pt-2">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Marcus Vance" class="w-12 h-12 rounded-full object-cover border border-gold/50">
+                            <div class="text-left">
+                                <h4 class="text-white text-sm font-semibold">Marcus Vance</h4>
+                                <p class="text-zinc-500 text-xs">Private Wealth Fund Executive</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-3">
+                    <button @click="active = 1" :class="active === 1 ? 'bg-gold w-8' : 'bg-zinc-800 w-2'" class="h-[2px] transition-all duration-300 focus:outline-none"></button>
+                    <button @click="active = 2" :class="active === 2 ? 'bg-gold w-8' : 'bg-zinc-800 w-2'" class="h-[2px] transition-all duration-300 focus:outline-none"></button>
+                    <button @click="active = 3" :class="active === 3 ? 'bg-gold w-8' : 'bg-zinc-800 w-2'" class="h-[2px] transition-all duration-300 focus:outline-none"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 max-w-7xl mx-auto px-6">
+        <div class="reveal text-center mb-24">
+            <p class="text-gold text-xs font-display tracking-[0.4em] uppercase mb-3">The Blueprint</p>
+            <h2 class="text-3xl md:text-5xl font-light text-white tracking-tight">Our Seamless Process</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-16 relative">
+            <div class="reveal space-y-4 relative">
+                <div class="font-display text-[11px] text-gold tracking-widest uppercase">01 / Session Alpha</div>
+                <div class="h-[1px] bg-zinc-800 relative w-full"><div class="animated-line absolute left-0 top-0 h-[1px] bg-gold"></div></div>
+                <h3 class="font-serif text-2xl italic text-white font-light pt-2">Consultation</h3>
+                <p class="text-sm text-zinc-400 font-light leading-relaxed">We conduct an analytical deep dive to outline precise geographic, lifestyle, and financial targets.</p>
+            </div>
+            <div class="reveal space-y-4 relative">
+                <div class="font-display text-[11px] text-gold tracking-widest uppercase">02 / Target Mapping</div>
+                <div class="h-[1px] bg-zinc-800 relative w-full"><div class="animated-line absolute left-0 top-0 h-[1px] bg-gold"></div></div>
+                <h3 class="font-serif text-2xl italic text-white font-light pt-2">Property Search</h3>
+                <p class="text-sm text-zinc-400 font-light leading-relaxed">Curating vetted, private tours through premium public and highly exclusive off-market catalogs.</p>
+            </div>
+            <div class="reveal space-y-4 relative">
+                <div class="font-display text-[11px] text-gold tracking-widest uppercase">03 / Capital Secure</div>
+                <div class="h-[1px] bg-zinc-800 relative w-full"><div class="animated-line absolute left-0 top-0 h-[1px] bg-gold"></div></div>
+                <h3 class="font-serif text-2xl italic text-white font-light pt-2">Closing Deal</h3>
+                <p class="text-sm text-zinc-400 font-light leading-relaxed">Aggressive negotiation combined with end-to-end legal oversight ensures clean and efficient escrow closings.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 bg-black border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-16">
+            <div class="lg:col-span-5 space-y-8 reveal">
+                <div>
+                    <p class="text-gold text-xs font-display tracking-[0.4em] uppercase mb-3">Confidential Intake</p>
+                    <h2 class="text-3xl md:text-5xl font-light text-white tracking-tight">Let's Secure Your Legacy</h2>
+                </div>
+                <p class="text-zinc-400 font-light leading-relaxed text-sm">
+                    Ready to secure an off-market mansion or schedule a confidential evaluation of your current portfolio? Leave a request below.
+                </p>
+                <div class="space-y-4 pt-4 border-t border-zinc-900 text-xs font-display uppercase tracking-widest text-zinc-400">
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-phone text-gold text-sm w-5"></i><span>+1 (555) 902-1000</span></div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-envelope text-gold text-sm w-5"></i><span>brokerage@primenest.com</span></div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-building text-gold text-sm w-5"></i><span>9601 Wilshire Blvd, Beverly Hills, CA 90210</span></div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-zinc-950/40 border border-zinc-900 p-10 backdrop-blur-xl reveal">
+                <form id="premium-form" class="space-y-8">
+                    <div class="relative z-0 w-full group">
+                        <input type="text" name="name" required class="block py-3 px-0 w-full text-sm text-white bg-transparent border-0 border-b border-zinc-800 appearance-none focus:outline-none focus:ring-0 focus:border-gold peer transition-colors" placeholder=" " />
+                        <label class="peer-focus:font-medium absolute text-xs font-display tracking-wider text-zinc-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-gold peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 uppercase">Full Name</label>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="relative z-0 w-full group">
+                            <input type="email" name="email" required class="block py-3 px-0 w-full text-sm text-white bg-transparent border-0 border-b border-zinc-800 appearance-none focus:outline-none focus:ring-0 focus:border-gold peer transition-colors" placeholder=" " />
+                            <label class="peer-focus:font-medium absolute text-xs font-display tracking-wider text-zinc-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-gold peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 uppercase">Email Address</label>
+                        </div>
+                        <div class="relative z-0 w-full group">
+                            <input type="tel" name="phone" class="block py-3 px-0 w-full text-sm text-white bg-transparent border-0 border-b border-zinc-800 appearance-none focus:outline-none focus:ring-0 focus:border-gold peer transition-colors" placeholder=" " />
+                            <label class="peer-focus:font-medium absolute text-xs font-display tracking-wider text-zinc-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-gold peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 uppercase">Phone Number</label>
+                        </div>
+                    </div>
+                    <div class="relative z-0 w-full group">
+                        <textarea name="message" rows="3" required class="block py-3 px-0 w-full text-sm text-white bg-transparent border-0 border-b border-zinc-800 appearance-none focus:outline-none focus:ring-0 focus:border-gold peer transition-colors" placeholder=" "></textarea>
+                        <label class="peer-focus:font-medium absolute text-xs font-display tracking-wider text-zinc-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-gold peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 uppercase">Message</label>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gold text-black py-4 font-display font-bold text-xs tracking-[0.3em] uppercase hover:bg-white transition-colors duration-500">
+                        Submit Consultation Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black border-t border-zinc-900 py-16 text-[10px] font-display text-zinc-600 tracking-widest uppercase">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-white font-bold tracking-[0.4em] text-xs">PRIME<span class="text-gold">NEST</span></div>
+            <div class="flex gap-8 text-zinc-400">
+                <a href="#home" class="hover:text-gold transition-colors">Home</a>
+                <a href="#properties" class="hover:text-gold transition-colors">Properties</a>
+                <a href="#about" class="hover:text-gold transition-colors">About</a>
+                <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+            </div>
+            <div class="flex gap-6 text-sm text-zinc-400">
+                <a href="#" class="hover:text-gold transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-gold transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-gold transition-colors"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 text-center mt-12 text-zinc-700 text-[9px] border-t border-zinc-950 pt-8">
+            &copy; 2026 PrimeNest Realty. All Rights Reserved. Luxury Brokerage operating in USA and Canada.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.05,
+                rootMargin: "0px 0px -40px 0px"
+            });
+
+            reveals.forEach(el => revealOnScroll.observe(el));
+        });
+
+        document.getElementById('premium-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your request. A portfolio management specialist will reach out to you within 2 business hours.');
+        });
+    </script>
+</body>
+</html>
